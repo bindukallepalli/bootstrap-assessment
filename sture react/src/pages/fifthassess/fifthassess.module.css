@@ -1,0 +1,388 @@
+.scrollContainer {
+  width: clamp(0vw, 100vw, 100vw);
+  height: clamp(0vh, 100vh, 100vh);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background-color: #4a7bc7;
+}
+
+.mainPanel {
+  width: clamp(0vw, 100vw, 100vw);
+  height: clamp(0vh, 100vh, 100vh);
+  display: flex;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #4a7bc7;
+  position: relative;
+}
+
+.mainPanel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.mainPanel > * {
+  position: relative;
+  z-index: 2;
+}
+
+.leftSection {
+  width: 33.33%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+.rightSection {
+  width: 66.67%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+.square {
+  background-color: white;
+  border: none;
+  border-radius: clamp(0.125rem, 0.5vw, 0.25rem);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.square:hover {
+  transform: scale(1.05);
+  background-color: #f0f0f0;
+}
+
+.clickText {
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: #4a7bc7;
+  font-weight: bold;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.navButtons {
+  position: fixed;
+  bottom: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  z-index: 100;
+}
+
+.navButton {
+  width: clamp(2rem, 3rem + 1vw, 4rem);
+  height: clamp(2rem, 3rem + 1vw, 4rem);
+  border: clamp(0.125rem, 0.15rem + 0.1vw, 0.25rem) solid #ff8c00;
+  background-color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+
+.navButton:hover {
+  background-color: #fff5e6;
+}
+
+.arrow {
+  width: clamp(1rem, 1.5rem + 0.5vw, 2rem);
+  height: clamp(1rem, 1.5rem + 0.5vw, 2rem);
+}
+
+/* New Panel Styles */
+.newPanel {
+  width: clamp(0vw, 100vw, 100vw);
+  min-height: clamp(0vh, 100vh, 100vh);
+  background-color: #3d6ab0;
+  padding: clamp(2rem, 5vw, 4rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.newPanelTitle {
+  color: white;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.boxesContainer {
+  width: 100%;
+  max-width: clamp(50rem, 85vw, 70rem);
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1vw, 1rem);
+  margin-bottom: clamp(1rem, 2vw, 2rem);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.newBox {
+  background-color: white;
+  aspect-ratio: 1;
+  border-radius: clamp(0.25rem, 1vw, 0.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
+  color: #4a7bc7;
+  font-weight: bold;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: clamp(3rem, 6vw, 5rem);
+}
+
+/* Pagination Styles */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.pageButton {
+  padding: clamp(0.5rem, 1vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: clamp(0.25rem, 1vw, 0.5rem);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.pageButton:hover:not(:disabled) {
+  background-color: #e67e00;
+}
+
+.pageButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  color: white;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+}
+
+.backButton {
+  padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: clamp(0.25rem, 1vw, 0.5rem);
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.backButton:hover {
+  background-color: #e67e00;
+}
+
+@media (max-width: 768px) {
+  .leftSection {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+  
+  .rightSection {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+  }
+  
+  .boxesContainer {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: clamp(0.3rem, 0.6vw, 0.5rem);
+  }
+  
+  .newBox {
+    min-height: clamp(1.75rem, 4vw, 3rem);
+    font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+  }
+  
+  .newPanel {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+  }
+  
+  .newPanelTitle {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+  }
+  
+  .pagination {
+    gap: clamp(0.5rem, 1vw, 1rem);
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
+  }
+  
+  .pageButton {
+    padding: clamp(0.35rem, 0.6vw, 0.5rem) clamp(0.6rem, 1.2vw, 0.85rem);
+    font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+  }
+  
+  .pageInfo {
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  }
+  
+  .backButton {
+    padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.75rem, 2vw, 1rem);
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  }
+  
+  .navButtons {
+    bottom: clamp(0.5rem, 2vw, 1rem);
+    right: clamp(0.5rem, 2vw, 1rem);
+  }
+  
+  .navButton {
+    width: clamp(1.75rem, 2.5rem + 0.8vw, 3rem);
+    height: clamp(1.75rem, 2.5rem + 0.8vw, 3rem);
+  }
+  
+  .arrow {
+    width: clamp(0.85rem, 1.2rem + 0.4vw, 1.5rem);
+    height: clamp(0.85rem, 1.2rem + 0.4vw, 1.5rem);
+  }
+}
+
+@media (max-width: 576px) {
+  .boxesContainer {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: clamp(0.25rem, 0.5vw, 0.4rem);
+  }
+  
+  .newBox {
+    min-height: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-size: clamp(0.6rem, 1vw, 0.75rem);
+  }
+  
+  .newPanelTitle {
+    font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+  }
+  
+  .pageInfo {
+    font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  }
+}
+
+/* Handle different zoom levels via min-resolution and max-resolution */
+@media (min-resolution: 1.5dppx) and (max-width: 1400px) {
+  .newBox {
+    min-height: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(0.7rem, 1.4vw, 0.9rem);
+  }
+  
+  .boxesContainer {
+    gap: clamp(0.3rem, 0.6vw, 0.5rem);
+  }
+}
+
+@media (min-resolution: 2dppx) and (max-width: 1200px) {
+  .newBox {
+    min-height: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+  }
+  
+  .newPanelTitle {
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    margin-bottom: clamp(0.6rem, 1.5vw, 1rem);
+  }
+  
+  .pagination {
+    gap: clamp(0.5rem, 1vw, 1rem);
+    margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
+  }
+}
+
+/* Handle short viewports */
+@media (max-height: 700px) {
+  .newPanel {
+    padding: clamp(1rem, 3vh, 2rem);
+  }
+  
+  .newPanelTitle {
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+  }
+  
+  .boxesContainer {
+    margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+  }
+  
+  .newBox {
+    min-height: clamp(2rem, 5vh, 3.5rem);
+  }
+  
+  .pagination {
+    margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+  }
+}
+
+@media (max-height: 500px) {
+  .newPanel {
+    padding: clamp(0.5rem, 2vh, 1rem);
+  }
+  
+  .newPanelTitle {
+    font-size: clamp(0.9rem, 2.5vh, 1.25rem);
+    margin-bottom: clamp(0.4rem, 1vh, 0.75rem);
+  }
+  
+  .newBox {
+    min-height: clamp(1.5rem, 4vh, 2.5rem);
+    font-size: clamp(0.6rem, 1.2vh, 0.8rem);
+  }
+  
+  .pagination {
+    margin-bottom: clamp(0.3rem, 1vh, 0.5rem);
+    gap: clamp(0.4rem, 1vh, 0.75rem);
+  }
+  
+  .pageButton {
+    padding: clamp(0.25rem, 0.5vh, 0.4rem) clamp(0.5rem, 1vh, 0.75rem);
+    font-size: clamp(0.6rem, 1.2vh, 0.8rem);
+  }
+  
+  .backButton {
+    padding: clamp(0.3rem, 0.8vh, 0.5rem) clamp(0.6rem, 1.5vh, 1rem);
+    font-size: clamp(0.65rem, 1.2vh, 0.85rem);
+  }
+}
